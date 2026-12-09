@@ -1,9 +1,10 @@
 [workspace]
 name = "RaidZeroLib"
-channels = ["https://prefix.dev/conda-forge"]
+channels = ["https://prefix.dev/ryan4253/raidzerolib", "https://prefix.dev/conda-forge"]
 platforms = ["linux-64"]
 
 [dependencies]
+rz-pros = "==4.2.3"
 gxx = "15.*"
 cmake = "*"
 make = "*"
@@ -16,11 +17,12 @@ doxygen = "1.18.0.*"
 [tasks.test]
 description = "Host build and tests"
 cmd = """
-cmake -S . -B build \
-  && cmake --build build -j \
-  && find build -name '*.gcda' -delete \
-  && ./build/rz_tests"""
-env = { UBSAN_OPTIONS = "print_stacktrace=1" }
+cmake -S test -B build-host \
+  && cmake --build build-host -j \
+  && find build-host -name '*.gcda' -delete \
+  && ./build-host/rz_tests"""
+# rz-pros points CMake at the V5 toolchain, which only build/ uses
+env = { CMAKE_TOOLCHAIN_FILE = "", UBSAN_OPTIONS = "print_stacktrace=1" }
 
 [tasks.format]
 description = "Format the library and tests"
@@ -33,11 +35,12 @@ cmd = "clang-format --dry-run -Werror $(git ls-files '*.cpp' '*.hpp')"
 [tasks.coverage]
 description = "Runs test, then reports coverage"
 cmd = """
-gcovr build \
+gcovr build-host \
   --filter src/RaidZeroLib/ --filter include/RaidZeroLib/ --exclude include/RaidZeroLib/ThirdParty/ \
-  --txt-summary --cobertura build/coverage.xml"""
+  --txt-summary --cobertura build-host/coverage.xml"""
 depends-on = ["test"]
 
 [tasks.docs]
 description = "Build the documentation into website/"
 cmd = "rm -rf website && doxygen docs/doxygen/Doxyfile"
+

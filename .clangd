@@ -1,0 +1,5 @@
+# Only the host build compiles the tests; everything else uses the V5 build in build/
+If:
+  PathMatch: test/.*
+CompileFlags:
+  CompilationDatabase: build-host

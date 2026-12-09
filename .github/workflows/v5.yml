@@ -1,0 +1,31 @@
+name: V5 Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  Build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          cache: true
+
+      # rz-pros downloads the PROS kernel and LVGL here
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/rz
+          key: rz-${{ hashFiles('pixi.lock') }}
+
+      - name: Build
+        run: |
+          pixi run cmake -S . -B build
+          pixi run cmake --build build
