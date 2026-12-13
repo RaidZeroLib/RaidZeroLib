@@ -127,7 +127,7 @@ Inheritance diagram for rz::Platform:</div>
   <img src="classrz_1_1Platform.png" usemap="#rz_3A_3APlatform_map" alt=""/>
   <map id="rz_3A_3APlatform_map" name="rz_3A_3APlatform_map">
 <area href="classrz_1_1ProsPlatform.html" title="Platform backed by the PROS clock, scheduler and competition status." alt="rz::ProsPlatform" shape="rect" coords="0,56,132,80"/>
-<area href="classrz_1_1SimulationPlatform.html" title="Fake clock for host tests: sleeping jumps time forward, so runs are instant and deterministic." alt="rz::SimulationPlatform" shape="rect" coords="142,56,274,80"/>
+<area href="classrz_1_1SimulationPlatform.html" title="Fake clock for tests: sleeping jumps time forward, so runs are instant and deterministic." alt="rz::SimulationPlatform" shape="rect" coords="142,56,274,80"/>
   </map>
 </div></div>
 <table class="memberdecls">
@@ -143,7 +143,7 @@ Public Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>What the runtime needs from the outside world: a clock, a way to wait, and the competition mode. </p>
-<p><span class="tt">impl/Pros/Runtime/ProsPlatform</span> implements this on the V5; <span class="tt">impl/Simulation/Runtime/SimulationPlatform</span> is a fake for host tests, where waiting simply advances time and the mode is set by the test. </p>
+<p><span class="tt">impl/Pros/Runtime/ProsPlatform</span> implements this on V5; <span class="tt">impl/Simulation/Runtime/SimulationPlatform</span> is a fake for tests, where waiting simply advances time and the mode is set by the test. </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a32224368a54c80d13189459088b44d43" name="a32224368a54c80d13189459088b44d43"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a32224368a54c80d13189459088b44d43">&#9670;&#160;</a></span>~Platform()</h2>
