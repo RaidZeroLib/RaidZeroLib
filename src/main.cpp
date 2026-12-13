@@ -1,7 +1,4 @@
-// Example program: a skid-steer chassis with arcade driver control and a turn for autonomous. It is excluded from
-// the library build. CI also builds it in a new PROS project after applying the RaidZeroLib template, as a team
-// would, which checks that the template's headers and prebuilt library work with PROS's current kernel and
-// toolchain.
+// Example program: a skid-steer chassis with arcade driver control and a turn for autonomous.
 #include "main.h"
 
 #include "RaidZeroLib/api/Chassis/DriverControl.hpp"

@@ -1,15 +1,12 @@
-# Host build (CMake)
+# V5 build
 build/
 
-# V5 build (PROS)
-bin/
-.d/
-*.zip
+# Host build and tests
+build-host/
 
 # Editor and clangd
 .vscode/
 .cache/
-compile_commands.json
 
 # Docs
 website/
