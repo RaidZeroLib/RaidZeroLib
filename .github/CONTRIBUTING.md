@@ -10,7 +10,7 @@ Install [pixi](https://pixi.sh). `pixi.toml` pins every tool, including the V5 t
 ## Commands
 
 ```sh
-pixi run test     # host build and tests, with address and undefined-behavior sanitizers: the quick loop
+pixi run test     # builds and runs the tests, with address and undefined-behavior sanitizers: the quick loop
 pixi run lint     # fails if anything is not formatted
 pixi run coverage # runs the tests, then reports which lines they ran
 pixi run format   # formats the library and tests
@@ -21,7 +21,15 @@ The repository is also a robot project: `src/main.cpp` is an example program usi
 `src/RaidZeroLib/` and `include/RaidZeroLib/`. `rz build` and `rz upload` work as in any project; without rz-cli:
 
 ```sh
-pixi run cmake -S . -B build && pixi run cmake --build build
+pixi run build
 ```
 
-Every warning is an error, on the host and V5 builds.
+Tests are in `test/RaidZeroLib/`, mirroring `src/RaidZeroLib/`. Every warning is an error, in the V5 and test builds.
+
+## Releasing
+
+`recipe/` packages the library as `raidzerolib`, the API and the simulation from `cmake/RaidZeroLib.cmake`, and
+`raidzerolib-pros`, the PROS hardware and runtime from `cmake/RaidZeroLib-pros.cmake`. CMake knows them as
+`RaidZeroLib` and `RaidZeroLib-pros`. To release, set the version in `recipe/recipe.yaml` and merge it. The
+[registry](https://github.com/RaidZeroLib/registry) publishes each new version to the channel, and CI tags it and
+makes a GitHub release.

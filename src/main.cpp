@@ -1,14 +1,7 @@
 // Example program: a skid-steer chassis with arcade driver control and a turn for autonomous.
 #include "main.h"
 
-#include "RaidZeroLib/api/Chassis/DriverControl.hpp"
-#include "RaidZeroLib/api/Chassis/SkidSteerChassis.hpp"
-#include "RaidZeroLib/api/Hardware/MotorGroup.hpp"
-#include "RaidZeroLib/api/Motion/TurnController.hpp"
-#include "RaidZeroLib/impl/Pros/Hardware/InertialSensor.hpp"
-#include "RaidZeroLib/impl/Pros/Hardware/MotorDevice.hpp"
-#include "RaidZeroLib/impl/Pros/Hardware/ProsController.hpp"
-#include "RaidZeroLib/impl/Pros/Runtime/Start.hpp"
+#include "RaidZeroLib/pros.hpp"
 
 namespace {
 

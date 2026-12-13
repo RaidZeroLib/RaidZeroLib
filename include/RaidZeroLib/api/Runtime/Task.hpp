@@ -5,7 +5,7 @@
 #pragma GCC diagnostic ignored "-Wunused-parameter"
 #pragma GCC diagnostic ignored "-Wdangling-pointer"
 #endif
-#include "RaidZeroLib/ThirdParty/corral/corral.h"
+#include "corral/corral.h"
 #if defined(__GNUC__) && !defined(__clang__)
 #pragma GCC diagnostic pop
 #endif

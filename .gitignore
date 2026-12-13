@@ -1,8 +1,9 @@
-# V5 build
-build/
+# pixi environment
+.pixi/*
+!.pixi/config.toml
 
-# Host build and tests
-build-host/
+# Build output
+build/
 
 # Editor and clangd
 .vscode/
@@ -10,7 +11,3 @@ build-host/
 
 # Docs
 website/
-
-# pixi environment
-.pixi/*
-!.pixi/config.toml

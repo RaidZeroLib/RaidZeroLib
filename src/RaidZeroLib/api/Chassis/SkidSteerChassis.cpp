@@ -30,7 +30,7 @@ SkidSteerChassis::Lease SkidSteerChassis::take() {
 
 void SkidSteerChassis::apply(WheelVoltages command) {
     const Voltage largest = std::max(au::abs(command.left), au::abs(command.right));
-    const double scale = largest > MAX_VOLTAGE ? MAX_VOLTAGE / largest : 1.0;
+    const double scale = largest > MAX_VOLTAGE ? au::as_raw_number(MAX_VOLTAGE / largest) : 1.0;
     left.setVoltage(command.left * scale);
     right.setVoltage(command.right * scale);
 }

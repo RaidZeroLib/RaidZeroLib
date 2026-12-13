@@ -9,15 +9,26 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
   Lint:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
 
+      - name: Lint GitHub Actions workflows
+        uses: reviewdog/action-actionlint@v1.84.1
+        with:
+          reporter: github-annotations
+          filter_mode: nofilter
+          fail_level: any
+
       - uses: prefix-dev/setup-pixi@v0.11.3
         with:
           cache: true
+          environments: lint
 
       - name: Format Check
         run: pixi run lint
