@@ -1,0 +1,11 @@
+# Clangd depends on compile_commands.json and by default looks for it in build/. Since we have two build variants
+# build/v5 and build/test, their compile_commands.json aren't found by default. We specify it here so clangd can find
+# the files and run intellisense properly.
+
+CompileFlags:
+  CompilationDatabase: build/v5
+---
+If:
+  PathMatch: test/.*
+CompileFlags:
+  CompilationDatabase: build/test

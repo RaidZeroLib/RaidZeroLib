@@ -3,7 +3,6 @@ PROJECT_BRIEF          = "Coroutine robot framework for VEX V5"
 PROJECT_LOGO           = docs/images/raid_zero.png
 
 INPUT                  = docs/index.md docs/doxygen/groups.dox include/RaidZeroLib
-EXCLUDE                = include/RaidZeroLib/ThirdParty
 RECURSIVE              = YES
 USE_MDFILE_AS_MAINPAGE = docs/index.md
 STRIP_FROM_PATH        = include

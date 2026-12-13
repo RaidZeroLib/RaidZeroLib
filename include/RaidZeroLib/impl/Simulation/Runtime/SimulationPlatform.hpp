@@ -3,7 +3,7 @@
 
 namespace rz {
 
-/// @brief Fake clock for host tests: sleeping jumps time forward, so runs are instant and deterministic.
+/// @brief Fake clock for tests: sleeping jumps time forward, so runs are instant and deterministic.
 class SimulationPlatform final : public Platform {
   public:
     [[nodiscard]] Time now() const override { return time; }

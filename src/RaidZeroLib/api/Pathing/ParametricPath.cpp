@@ -2,8 +2,8 @@
 
 #include <functional>
 
-#include "RaidZeroLib/ThirdParty/au/au.hpp"
 #include "RaidZeroLib/api/Geometry/Point.hpp"
+#include "RaidZeroLib/api/Units/Units.hpp"
 
 namespace rz {
 
@@ -26,7 +26,7 @@ double ParametricPath::stepT(double t, Length distance) const noexcept {
         return 1;
     }
 
-    double dt = std::min((distance / getVelocity(t).mag()), 1.0 - t);
+    double dt = std::min(au::as_raw_number(distance / getVelocity(t).mag()), 1.0 - t);
     double maxDt = dt;
     for (int i = 0; i < 8 && t + maxDt < 1.0 && getLength(t, t + maxDt) < distance; ++i) {
         maxDt = std::min(maxDt * 2, 1.0 - t);
@@ -42,7 +42,7 @@ double ParametricPath::stepT(double t, Length distance) const noexcept {
         }
 
         const auto sp = getVelocity(t + dt).mag();
-        const double dtNew = dt - err / sp;
+        const double dtNew = dt - au::as_raw_number(err / sp);
 
         if (dtNew <= 0.0) {
             dt = 0.5 * dt;

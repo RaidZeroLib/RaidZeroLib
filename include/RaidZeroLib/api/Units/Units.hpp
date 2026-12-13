@@ -1,5 +1,14 @@
 #pragma once
-#include "RaidZeroLib/ThirdParty/au/au.hpp"
+#include "au/au.hh"
+#include "au/io.hh"
+#include "au/units/degrees.hh"
+#include "au/units/inches.hh"
+#include "au/units/meters.hh"
+#include "au/units/minutes.hh"
+#include "au/units/radians.hh"
+#include "au/units/revolutions.hh"
+#include "au/units/seconds.hh"
+#include "au/units/volts.hh"
 
 namespace rz {
 

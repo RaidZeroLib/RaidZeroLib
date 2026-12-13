@@ -1,19 +1,13 @@
-# Host build (CMake)
-build/
+# pixi environment
+.pixi/*
+!.pixi/config.toml
 
-# V5 build (PROS)
-bin/
-.d/
-*.zip
+# Build output
+build/
 
 # Editor and clangd
 .vscode/
 .cache/
-compile_commands.json
 
 # Docs
 website/
-
-# pixi environment
-.pixi/*
-!.pixi/config.toml

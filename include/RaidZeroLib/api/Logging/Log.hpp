@@ -6,7 +6,6 @@
 #include <string_view>
 #include <utility>
 
-#include "RaidZeroLib/ThirdParty/au/au.hpp"
 #include "RaidZeroLib/api/Units/Units.hpp"
 
 /// Lets `std::format` (and so `rz::Log`) print au quantities, e.g. `Log::info("x = {}", au::meters(1.5))` → "x = 1.5

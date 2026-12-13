@@ -1,43 +1,63 @@
 [workspace]
 name = "RaidZeroLib"
-channels = ["https://prefix.dev/conda-forge"]
+channels = ["https://prefix.dev/ryan4253/raidzerolib", "https://prefix.dev/conda-forge"]
 platforms = ["linux-64"]
 
 [dependencies]
+v5-cmake = "0.1.*"
+rz-au = "==0.6.1"
+rz-corral = "==0.20251214"
+
+[feature.pros.dependencies]
+rz-pros = "4.2.*"
+
+[feature.test.dependencies]
 gxx = "15.*"
-cmake = "*"
-make = "*"
 gcovr = "8.*"
 gtest = "1.18.*"
-clang-format = "23.*"
+
+[feature.docs.dependencies]
 # docs/doxygen/DoxygenLayout.xml is written for this version
 doxygen = "1.18.0.*"
 
-[tasks.test]
-description = "Host build and tests"
+[feature.lint.dependencies]
+clang-format = "23.*"
+
+[environments]
+default = ["pros"]
+test = ["test"]
+docs = { features = ["docs"], no-default-feature = true }
+lint = { features = ["lint"], no-default-feature = true }
+
+[feature.pros.tasks.build]
+description = "Build the example program for V5"
+cmd = "cmake --preset v5 && cmake --build build/v5"
+
+[feature.test.tasks.test]
+description = "Build and run the tests"
 cmd = """
-cmake -S . -B build \
-  && cmake --build build -j \
-  && find build -name '*.gcda' -delete \
-  && ./build/rz_tests"""
+cmake --preset test \
+  && cmake --build build/test \
+  && find build/test -name '*.gcda' -delete \
+  && ./build/test/RaidZeroLib-test"""
 env = { UBSAN_OPTIONS = "print_stacktrace=1" }
 
-[tasks.format]
+[feature.test.tasks.coverage]
+description = "Runs test, then reports coverage"
+cmd = """
+gcovr build/test \
+  --filter src/RaidZeroLib/ --filter include/RaidZeroLib/ \
+  --txt-summary --cobertura build/test/coverage.xml"""
+depends-on = ["test"]
+
+[feature.docs.tasks.docs]
+description = "Build the documentation into website/"
+cmd = "rm -rf website && doxygen docs/doxygen/Doxyfile"
+
+[feature.lint.tasks.format]
 description = "Format the library and tests"
 cmd = "clang-format -i $(git ls-files '*.cpp' '*.hpp')"
 
-[tasks.lint]
+[feature.lint.tasks.lint]
 description = "Fail if anything is not formatted"
 cmd = "clang-format --dry-run -Werror $(git ls-files '*.cpp' '*.hpp')"
-
-[tasks.coverage]
-description = "Runs test, then reports coverage"
-cmd = """
-gcovr build \
-  --filter src/RaidZeroLib/ --filter include/RaidZeroLib/ --exclude include/RaidZeroLib/ThirdParty/ \
-  --txt-summary --cobertura build/coverage.xml"""
-depends-on = ["test"]
-
-[tasks.docs]
-description = "Build the documentation into website/"
-cmd = "rm -rf website && doxygen docs/doxygen/Doxyfile"
