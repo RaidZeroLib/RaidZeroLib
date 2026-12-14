@@ -1,6 +1,6 @@
 [![Test](https://github.com/RaidZeroLib/RaidZeroLib/actions/workflows/test.yml/badge.svg)](https://github.com/RaidZeroLib/RaidZeroLib/actions/workflows/test.yml)
 [![Lint](https://github.com/RaidZeroLib/RaidZeroLib/actions/workflows/lint.yml/badge.svg)](https://github.com/RaidZeroLib/RaidZeroLib/actions/workflows/lint.yml)
-[![V5 Build](https://github.com/RaidZeroLib/RaidZeroLib/actions/workflows/v5.yml/badge.svg)](https://github.com/RaidZeroLib/RaidZeroLib/actions/workflows/v5.yml)
+[![Build](https://github.com/RaidZeroLib/RaidZeroLib/actions/workflows/build.yml/badge.svg)](https://github.com/RaidZeroLib/RaidZeroLib/actions/workflows/build.yml)
 [![Docs](https://github.com/RaidZeroLib/RaidZeroLib/actions/workflows/docs.yml/badge.svg)](https://github.com/RaidZeroLib/RaidZeroLib/actions/workflows/docs.yml)
 [![codecov](https://codecov.io/gh/RaidZeroLib/RaidZeroLib/graph/badge.svg)](https://codecov.io/gh/RaidZeroLib/RaidZeroLib)
 
