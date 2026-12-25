@@ -117,6 +117,34 @@ TEST_F(RuntimeTest, SleepForResumesAtFirstTickPastDeadline) {
     EXPECT_NEAR(wokeAt, 30, EPSILON);
 }
 
+TEST(RuntimeJitterTest, SleepForIsNotATickLateWhenTicksJitter) {
+    // Every other tick starts almost 1 ms late, as on a platform that only wakes up on whole milliseconds.
+    class JitteryPlatform final : public rz::Platform {
+      public:
+        [[nodiscard]] rz::Time now() const override { return time; }
+        void sleepUntil(rz::Time target) override {
+            late = !late;
+            time = target + au::milli(au::seconds)(late ? 0.95 : 0.0);
+        }
+        [[nodiscard]] rz::CompetitionMode competitionMode() const override { return rz::CompetitionMode::Disabled; }
+
+      private:
+        rz::Time time{};
+        bool late = false;
+    };
+    JitteryPlatform platform;
+    rz::Runtime runtime{platform};
+    auto task = [&]() -> rz::Task<> {
+        co_await rz::estimatorsUpdated();
+        for (int i = 0; i < 10; ++i) {
+            const std::uint64_t start = runtime.tickCount();
+            co_await rz::sleepFor(au::milli(au::seconds)(10.0));
+            EXPECT_EQ(runtime.tickCount() - start, 1u);
+        }
+    };
+    runtime.run(task());
+}
+
 TEST_F(RuntimeTest, SleepForZeroDoesNotSuspend) {
     auto task = [&]() -> rz::Task<> { co_await rz::sleepFor(au::ZERO); };
     runtime.run(task());
