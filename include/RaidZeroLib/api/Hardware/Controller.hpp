@@ -13,8 +13,7 @@ namespace rz {
  * @brief A V5 controller (the handheld joystick).
  *
  * A component that reads the controller at `tickStarted()`, so every reading in a tick is the same. While it is
- * disconnected, sticks read 0 and buttons read released, so a controller that drops out stops the robot instead of
- * repeating its last input.
+ * disconnected, sticks read 0 and buttons read released, so a controller that drops out stops the robot.
  */
 class Controller : public Component {
   public:
