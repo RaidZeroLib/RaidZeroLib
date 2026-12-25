@@ -14,17 +14,17 @@
 
 ## Installing
 
-In a project made with `rz new`, add the package:
+In a project made with `pixi v5 new`, add the package to the PROS environment:
 
 ```sh
-pixi add raidzerolib-pros
+pixi add -e pros raidzerolib-pros
 ```
 
 Then, in `CMakeLists.txt`, find it with `find_package`, and add it to `LIBRARIES`:
 
 ```cmake
 find_package(v5-cmake REQUIRED)
-find_package(rz-pros REQUIRED)
+find_package(pros REQUIRED)
 find_package(RaidZeroLib-pros REQUIRED)
 
 v5_program(robot SOURCES src PLATFORM pros::kernel LIBRARIES RaidZeroLib-pros)

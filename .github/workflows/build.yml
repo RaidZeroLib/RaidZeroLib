@@ -18,15 +18,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: RaidZeroLib/ci/build-program@v1
+      - uses: RaidZeroLib/ci/build-program@v2
         with:
+          program: example
           upload-artifact: false
 
   library:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: RaidZeroLib/ci/build-package@v1
+      - uses: RaidZeroLib/ci/build-package@v2
 
   release:
     needs: [program, library]
@@ -37,4 +38,4 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v7
-      - uses: RaidZeroLib/ci/release@v1
+      - uses: RaidZeroLib/ci/release@v2

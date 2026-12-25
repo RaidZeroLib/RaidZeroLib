@@ -18,7 +18,7 @@ jobs:
       - uses: prefix-dev/setup-pixi@v0.11.3
         with:
           cache: true
-          environments: test
+          environments: host
 
       - name: Build and Test
         run: pixi run test
@@ -30,4 +30,4 @@ jobs:
         uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
-          files: build/test/coverage.xml
+          files: build/host/coverage.xml

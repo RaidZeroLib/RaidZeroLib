@@ -4,8 +4,9 @@ Work happens on branches merged into `main` through pull requests, one change pe
 
 ## Environment
 
-Install [pixi](https://pixi.sh). `pixi.toml` pins every tool, including the V5 toolchain and PROS through
-`rz-pros`, and defines the commands below; `pixi run` sets up the environment on first use.
+Install [pixi](https://pixi.sh) and the [Pixi V5 CLI](https://github.com/RaidZeroLib/cli). `pixi.toml`
+defines the host and PROS environments, including the compiler and ccache. `pixi run` sets up the selected
+environment on first use.
 
 ## Commands
 
@@ -18,13 +19,16 @@ pixi run docs     # builds the documentation into website/
 ```
 
 The repository is also a robot project: `src/main.cpp` is an example program using the library in
-`src/RaidZeroLib/` and `include/RaidZeroLib/`. `rz build` and `rz upload` work as in any project; without rz-cli:
+`src/RaidZeroLib/` and `include/RaidZeroLib/`. Build and upload the example with:
 
 ```sh
-pixi run build
+pixi v5 build example
+pixi v5 upload example
 ```
 
 Tests are in `test/RaidZeroLib/`, mirroring `src/RaidZeroLib/`. Every warning is an error, in the V5 and test builds.
+Host tests and coverage use `build/host/`; the example's ELF and BIN are in `build/pros/programs/`.
+The build driver merges compilation databases into `build/compile_commands.json` for clangd.
 
 ## Releasing
 
