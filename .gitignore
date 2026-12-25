@@ -4,6 +4,7 @@
 
 # Build output
 build/
+output/
 
 # Editor and clangd
 .vscode/
