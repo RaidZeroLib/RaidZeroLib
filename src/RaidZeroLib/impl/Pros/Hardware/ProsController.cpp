@@ -1,5 +1,8 @@
 #include "RaidZeroLib/impl/Pros/Hardware/ProsController.hpp"
 
+#include <cstdint>
+
+#include "pros/error.h"
 #include "pros/misc.h"
 
 namespace rz {
@@ -26,7 +29,10 @@ ProsController::ProsController(Id id)
 Controller::State ProsController::read() {
     const pros::controller_id_e_t controller = toPros(id);
     State state;
-    state.connected = pros::c::controller_is_connected(controller) == 1;
+    // The pros docs states that pros::c::controller_is_connected returns 0 if its not connected and 1 if it is. This is
+    // wrong since it can also return 2 which means the controller is connected by radio.
+    const std::int32_t connection = pros::c::controller_is_connected(controller);
+    state.connected = connection != 0 && connection != PROS_ERR;
     if (!state.connected) {
         return state;
     }
