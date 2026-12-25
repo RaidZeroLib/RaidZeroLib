@@ -5,6 +5,14 @@
 
 namespace rz {
 
+namespace {
+
+// A platform may only wake up on whole milliseconds. A tick that is a millisecond short could miss the sleep deadline
+// which makes it last a whole tick longer. To fix this we allow a sleep to end 2ms (1ms * 2) early.
+constexpr Duration SLEEP_TOLERANCE = au::milli(au::seconds)(2.0);
+
+}  // namespace
+
 void TickAwaiter::await_suspend(std::coroutine_handle<> waiting) {
     handle = waiting;
     Runtime::current().enqueue(*this);
@@ -107,9 +115,7 @@ void Runtime::resumeExpiredTimers() {
     corral::detail::IntrusiveList<SleepAwaiter> expired;
     for (auto it = timers.begin(); it != timers.end();) {
         SleepAwaiter& awaiter = *it++;  // advance first: push_back moves it out of `timers`
-        // Tick times accumulate floating-point error; without a tolerance a deadline that lands exactly
-        // on a tick could fire one tick late.
-        if (awaiter.deadline <= now_ + au::micro(au::seconds)(1.0)) {
+        if (awaiter.deadline <= now_ + SLEEP_TOLERANCE) {
             expired.push_back(awaiter);
         }
     }
