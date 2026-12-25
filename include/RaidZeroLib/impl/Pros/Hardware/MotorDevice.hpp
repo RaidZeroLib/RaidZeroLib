@@ -1,4 +1,7 @@
 #pragma once
+#include <cstdint>
+#include <optional>
+
 #include "RaidZeroLib/api/Hardware/Device.hpp"
 #include "RaidZeroLib/api/Hardware/Direction.hpp"
 #include "RaidZeroLib/api/Hardware/Motor.hpp"
@@ -25,6 +28,7 @@ class MotorDevice final : public Device, public Motor {
     explicit MotorDevice(std::uint8_t port) : MotorDevice(port, Config{}) {}
     MotorDevice(std::uint8_t port, Config config);
 
+    /// @brief Commands a voltage. While the motor is unplugged it is remembered, and sent once it reconnects.
     void setVoltage(Voltage voltage) override;
     [[nodiscard]] bool connected() const override { return deviceConnected(); }
 
@@ -63,8 +67,17 @@ class MotorDevice final : public Device, public Motor {
 
     bool poll() override;
     void onConnect() override;
+    void sendCommand();
+
+    /// @brief Checks whether the motor is plugged in and has finished resetting. Call once per tick.
+    bool checkConnection();
 
     Config config;
+    Voltage command{};
+    // Used by checkConnection(), in milliseconds.
+    std::uint32_t lastTimestamp = 0;
+    std::uint32_t lastUpdate = 0;
+    std::optional<std::uint32_t> lastMissing;
     Angle position{};
     AngularVelocity speed{};
     Encoder encoderSensor{*this};
