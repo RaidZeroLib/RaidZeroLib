@@ -20,14 +20,13 @@ In a project made with `pixi v5 new`, add the package to the PROS environment:
 pixi add -e pros raidzerolib-pros
 ```
 
-Then, in `CMakeLists.txt`, find it with `find_package`, and add it to `LIBRARIES`:
+Then, in `CMakeLists.txt`, find it after `v5-platform`, and add it to your program's `LIBRARIES`:
 
 ```cmake
-find_package(v5-cmake REQUIRED)
-find_package(pros REQUIRED)
+find_package(v5-platform REQUIRED)
 find_package(RaidZeroLib-pros REQUIRED)
 
-v5_program(robot SOURCES src PLATFORM pros::kernel LIBRARIES RaidZeroLib-pros)
+v5_program(robot SOURCES src PLATFORM v5::platform LIBRARIES RaidZeroLib-pros)
 ```
 
 And include it in your code:
