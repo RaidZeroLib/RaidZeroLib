@@ -148,7 +148,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ab15672cc95e7e333c58ef4df4bf44b5c" id="r_ab15672cc95e7e333c58ef4df4bf44b5c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab15672cc95e7e333c58ef4df4bf44b5c">MotorDevice</a> (std::uint8_t port)</td></tr>
 <tr class="memitem:ade9ea1449bb4b3a7d476546f9ff1605e" id="r_ade9ea1449bb4b3a7d476546f9ff1605e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ade9ea1449bb4b3a7d476546f9ff1605e">MotorDevice</a> (std::uint8_t port, <a class="el" href="structrz_1_1MotorDevice_1_1Config.html">Config</a> config)</td></tr>
 <tr class="memitem:a106cc9d900c0776284c7017e955fa3cf" id="r_a106cc9d900c0776284c7017e955fa3cf"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a106cc9d900c0776284c7017e955fa3cf">setVoltage</a> (<a class="el" href="group__Units.html#gac72ce8441861aadc4758a224150a3e0c">Voltage</a> voltage) override</td></tr>
-<tr class="memdesc:a106cc9d900c0776284c7017e955fa3cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Commands a voltage, clamped to the motor's range. Positive drives the mechanism forward.  <br /></td></tr>
+<tr class="memdesc:a106cc9d900c0776284c7017e955fa3cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Commands a voltage. While the motor is unplugged it is remembered, and sent once it reconnects.  <br /></td></tr>
 <tr class="memitem:a5934bf1a2fa64bc74cd07940a9c6f2d1" id="r_a5934bf1a2fa64bc74cd07940a9c6f2d1"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a5934bf1a2fa64bc74cd07940a9c6f2d1">connected</a> () const override</td></tr>
 <tr class="memitem:a743a8412eb6d06cf83565a5b421f4a21" id="r_a743a8412eb6d06cf83565a5b421f4a21"><td class="memItemLeft"><a class="el" href="classrz_1_1Sensor.html">Sensor</a>&lt; <a class="el" href="group__Units.html#gad563d530d3ee0de88a790f7521b6578f">Angle</a> &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a743a8412eb6d06cf83565a5b421f4a21">encoder</a> () noexcept</td></tr>
 <tr class="memdesc:a743a8412eb6d06cf83565a5b421f4a21"><td class="mdescLeft">&#160;</td><td class="mdescRight">Output shaft angle (after the cartridge).  <br /></td></tr>
@@ -348,7 +348,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Commands a voltage, clamped to the motor's range. Positive drives the mechanism forward. </p>
+<p>Commands a voltage. While the motor is unplugged it is remembered, and sent once it reconnects. </p>
 
 <p>Implements <a class="el" href="classrz_1_1Motor.html#af0c833f62d3ae91896a44f15bf388d34">rz::Motor</a>.</p>
 
