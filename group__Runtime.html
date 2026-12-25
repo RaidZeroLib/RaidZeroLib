@@ -485,8 +485,8 @@ template&lt;class T = void&gt; </div>
 </div><div class="memdoc">
 
 <p>Starts RaidZeroLib on the brain. Call once from <span class="tt">initialize()</span>. </p>
-<p>Runs <span class="tt">robot(config)</span> on its own PROS task and returns immediately. If anything escapes the robot program (a configuration error, a bug), the error is logged and the program ends, which stops the hardware; restart the program to try again.</p>
-<p>A watchdog task also checks that the runtime keeps ticking. If no tick starts for <span class="tt">config.watchdogTimeout</span> (something is blocking the loop), it logs where the last resumed coroutine was waiting and ends the program.</p>
+<p>Runs <span class="tt">robot(config)</span> on its own PROS task and returns immediately. If anything escapes the robot program (a configuration error, a bug), the motors stop, the error is logged and the program ends a second later; restart it to try again.</p>
+<p>A watchdog task also checks that the runtime keeps ticking. If no tick starts for <span class="tt">config.watchdogTimeout</span> (something is blocking the loop), it ends the program the same way and logs where the last resumed coroutine was waiting.</p>
 <p>Only <span class="tt">initialize()</span> needs defining: PROS provides empty defaults for <span class="tt">autonomous()</span>, <span class="tt">opcontrol()</span>, <span class="tt">disabled()</span> and <span class="tt">competition_initialize()</span>, and the runtime reads the competition mode from field control. </p>
 
 </div>
